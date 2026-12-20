@@ -34,8 +34,8 @@ class U_Net(nn.Module):
     super().__init__()
     # Encoder
     self.encoder_block1 = DoubleConV(in_channels, 64)
-    self.encoder_block2 = DoubleConV(64, 128)
-    self.encoder_block3 = DoubleConV(128, 256)
+    self.encoder_block2 = DoubleConV(64, 128, dropout_p=0.2)
+    self.encoder_block3 = DoubleConV(128, 256, dropout_p=0.3)
     self.encoder_block4 = DoubleConV(256, 512)
 
     # BottleNeck
@@ -46,9 +46,9 @@ class U_Net(nn.Module):
     self.up_sample4 = nn.ConvTranspose2d(1024, 512, kernel_size=2, stride=2)
     self.decoder_block4 = DoubleConV(1024, 512)
     self.up_sample3 = nn.ConvTranspose2d(512, 256, kernel_size=2, stride=2)
-    self.decoder_block3 = DoubleConV(512, 256)
+    self.decoder_block3 = DoubleConV(512, 256, dropout_p=0.3)
     self.up_sample2 = nn.ConvTranspose2d(256, 128, kernel_size=2, stride=2)
-    self.decoder_block2 = DoubleConV(256, 128)
+    self.decoder_block2 = DoubleConV(256, 128, dropout_p=0.2)
     self.up_sample1 = nn.ConvTranspose2d(128, 64, kernel_size=2, stride=2)
     self.decoder_block1 = DoubleConV(128, 64)
 
